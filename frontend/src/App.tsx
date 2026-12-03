@@ -1,44 +1,17 @@
 import { useCallback, useEffect, useState } from "react";
-import {
-  Activity,
-  BellRing,
-  ClipboardList,
-  FileText,
-  Languages,
-  LayoutDashboard,
-  LogOut,
-  MapPinPlus,
-  Satellite,
-  ShieldCheck,
-  Sliders,
-} from "lucide-react";
+import { LogOut, Satellite, ShieldCheck } from "lucide-react";
 import { api, ApiError, loadSession, saveSession } from "./api/client";
 import type { AuthSession, PlotPortfolioSummary } from "./types";
-import { AssessmentView } from "./components/AssessmentView";
-import { FarmerSummaryView } from "./components/FarmerSummaryView";
-import { GovernanceView } from "./components/GovernanceView";
+import { AlertsReliefPage } from "./components/AlertsReliefPage";
+import { LoanDecisionPage } from "./components/LoanDecisionPage";
 import { LoginView } from "./components/LoginView";
-import { MonitoringReplayView } from "./components/MonitoringReplayView";
-import { PlaybookView } from "./components/PlaybookView";
-import { PlotCreateView } from "./components/PlotCreateView";
-import { PortfolioView } from "./components/PortfolioView";
-import { ReliefReportView } from "./components/ReliefReportView";
-import { WhatIfView } from "./components/WhatIfView";
+import { PortfolioMapPage } from "./components/PortfolioMapPage";
 
-type WorkflowKey =
-  | "portfolio"
-  | "create_plot"
-  | "assessment"
-  | "what_if"
-  | "monitoring"
-  | "playbook"
-  | "relief"
-  | "farmer"
-  | "governance";
+type StoryPageKey = "portfolio" | "decision" | "alerts_relief";
 
 export function App() {
   const [session, setSession] = useState<AuthSession | null>(() => loadSession());
-  const [activeTab, setActiveTab] = useState<WorkflowKey>("portfolio");
+  const [activeTab, setActiveTab] = useState<StoryPageKey>("portfolio");
   const [plots, setPlots] = useState<PlotPortfolioSummary[]>([]);
   const [selectedPlotId, setSelectedPlotId] = useState<number | null>(null);
 
@@ -74,30 +47,24 @@ export function App() {
     return <LoginView onSuccess={handleLogin} />;
   }
 
-  const navItems: { section: string; items: { key: WorkflowKey; label: string; icon: React.ReactNode }[] }[] = [
+  const storyPages: { key: StoryPageKey; emoji: string; label: string; sub: string }[] = [
     {
-      section: "Portfolio & Scoring",
-      items: [
-        { key: "portfolio", label: "Portfolio Dashboard", icon: <LayoutDashboard size={16} /> },
-        { key: "create_plot", label: "Plot Creation & Consent", icon: <MapPinPlus size={16} /> },
-        { key: "assessment", label: "Score Assessment", icon: <Activity size={16} /> },
-        { key: "what_if", label: "What-If Analysis", icon: <Sliders size={16} /> },
-      ],
+      key: "portfolio",
+      emoji: "🏠",
+      label: "Portfolio & Map",
+      sub: "Exposure KPIs, Satellite Map & + Add Plot",
     },
     {
-      section: "Raksha Monitoring",
-      items: [
-        { key: "monitoring", label: "Monitoring & Replay", icon: <BellRing size={16} /> },
-        { key: "playbook", label: "Alert Playbook", icon: <ClipboardList size={16} /> },
-      ],
+      key: "decision",
+      emoji: "💳",
+      label: "Loan Decision & What-If",
+      sub: "Risk Gauge, ₹ Limit & Farmer Summary",
     },
     {
-      section: "Officer Reporting",
-      items: [
-        { key: "relief", label: "Relief Report (HTML)", icon: <FileText size={16} /> },
-        { key: "farmer", label: "Farmer Summary (GU/HI)", icon: <Languages size={16} /> },
-        { key: "governance", label: "Audit & Governance", icon: <ShieldCheck size={16} /> },
-      ],
+      key: "alerts_relief",
+      emoji: "🛡️",
+      label: "Crop Alerts & Relief",
+      sub: "Traffic-Light Alerts & RBI 33% Report",
     },
   ];
 
@@ -109,26 +76,27 @@ export function App() {
             <Satellite size={18} />
           </div>
           <div>
-            <div className="brand-title">SatBhoomi v2.0</div>
-            <div className="brand-sub">Score + Raksha</div>
+            <div className="brand-title">SatBhoomi</div>
+            <div className="brand-sub">Farmer Credit &amp; Crop Support</div>
           </div>
         </div>
 
-        {navItems.map((group) => (
-          <div key={group.section}>
-            <div className="nav-section-label">{group.section}</div>
-            {group.items.map((item) => (
-              <button
-                key={item.key}
-                className={`nav-btn ${activeTab === item.key ? "active" : ""}`}
-                onClick={() => setActiveTab(item.key)}
-              >
-                {item.icon}
-                <span>{item.label}</span>
-              </button>
-            ))}
-          </div>
-        ))}
+        <div className="nav-section-label">Officer Workflow</div>
+        <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+          {storyPages.map((page) => (
+            <button
+              key={page.key}
+              className={`nav-btn nav-story-btn ${activeTab === page.key ? "active" : ""}`}
+              onClick={() => setActiveTab(page.key)}
+            >
+              <span style={{ fontSize: "17px", lineHeight: 1 }}>{page.emoji}</span>
+              <span style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                <span style={{ fontWeight: 600, fontSize: "13.5px" }}>{page.label}</span>
+                <span style={{ fontSize: "11px", opacity: 0.78, fontWeight: 400 }}>{page.sub}</span>
+              </span>
+            </button>
+          ))}
+        </div>
 
         <div className="sidebar-footer">
           <div className="user-chip">
@@ -138,7 +106,6 @@ export function App() {
                 {session.role}
               </div>
             </div>
-            <span className="badge badge-low" style={{ fontSize: "10px" }}>JWT</span>
           </div>
           <button
             className="nav-btn"
@@ -153,63 +120,43 @@ export function App() {
 
       <div className="main-area">
         <header className="topbar">
-          <div style={{ fontSize: "13px", color: "var(--text-secondary)" }}>
-            <strong>Anand District, Gujarat</strong> &bull; Rabi Wheat &bull; Cut-Off:{" "}
-            <span className="mono">Jan 31</span>
+          <div style={{ fontSize: "13.5px", color: "var(--text-secondary)" }}>
+            <strong>Anand District, Gujarat</strong> &bull; Rabi Wheat Credit Support
           </div>
           <div className="guardrail-pill">
             <ShieldCheck size={14} />
-            Decision-Support Only — No Automated Approve / Reject
+            Human Officer Decides — Advisory Only
           </div>
         </header>
 
         <main className="content-container">
           {activeTab === "portfolio" && (
-            <PortfolioView
+            <PortfolioMapPage
               token={session.access_token}
               plots={plots}
+              onRefreshPlots={refreshPlots}
               onInspectPlot={(pid) => {
                 setSelectedPlotId(pid);
-                setActiveTab("assessment");
+                setActiveTab("decision");
               }}
             />
           )}
-          {activeTab === "create_plot" && (
-            <PlotCreateView
-              token={session.access_token}
-              plots={plots}
-              onCreated={refreshPlots}
-            />
-          )}
-          {activeTab === "assessment" && (
-            <AssessmentView
+          {activeTab === "decision" && (
+            <LoanDecisionPage
               token={session.access_token}
               plots={plots}
               initialPlotId={selectedPlotId}
               onAssessed={refreshPlots}
             />
           )}
-          {activeTab === "what_if" && (
-            <WhatIfView token={session.access_token} plots={plots} />
-          )}
-          {activeTab === "monitoring" && (
-            <MonitoringReplayView
+          {activeTab === "alerts_relief" && (
+            <AlertsReliefPage
               token={session.access_token}
+              currentRole={session.role}
               plots={plots}
+              initialPlotId={selectedPlotId}
               onReplayed={refreshPlots}
             />
-          )}
-          {activeTab === "playbook" && (
-            <PlaybookView token={session.access_token} />
-          )}
-          {activeTab === "relief" && (
-            <ReliefReportView token={session.access_token} plots={plots} />
-          )}
-          {activeTab === "farmer" && (
-            <FarmerSummaryView token={session.access_token} plots={plots} />
-          )}
-          {activeTab === "governance" && (
-            <GovernanceView token={session.access_token} currentRole={session.role} />
           )}
         </main>
       </div>

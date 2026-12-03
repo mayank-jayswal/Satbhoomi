@@ -2,6 +2,13 @@ import { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import type { AlertRecord, PlotPortfolioSummary } from "../types";
+import {
+  calculateSuggestedLoanLimit,
+  formatINR,
+  formatIrrigationLabel,
+  getRiskDisplay,
+  haToAcres,
+} from "../utils/credit";
 
 interface LeafletMapProps {
   plots: PlotPortfolioSummary[];
@@ -10,6 +17,43 @@ interface LeafletMapProps {
   selectedPlotId?: number | null;
   onSelectPlot?: (plot: PlotPortfolioSummary) => void;
   height?: number;
+}
+
+export function addSatelliteLayerControl(map: L.Map): void {
+  const satelliteHybrid = L.tileLayer(
+    "https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}",
+    {
+      attribution: "Satellite Hybrid",
+      maxZoom: 20,
+    }
+  );
+  const esriSatellite = L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    {
+      attribution: "Esri World Imagery",
+      maxZoom: 19,
+    }
+  );
+  const streetMap = L.tileLayer(
+    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+      attribution: "&copy; OpenStreetMap",
+      maxZoom: 19,
+    }
+  );
+
+  satelliteHybrid.addTo(map);
+  L.control
+    .layers(
+      {
+        "Satellite Hybrid": satelliteHybrid,
+        "Esri Satellite": esriSatellite,
+        "Street Map": streetMap,
+      },
+      undefined,
+      { position: "topright" }
+    )
+    .addTo(map);
 }
 
 export function LeafletMap({
@@ -28,13 +72,10 @@ export function LeafletMap({
     if (!containerRef.current || mapRef.current) return;
     const map = L.map(containerRef.current, {
       center: [22.55, 72.93],
-      zoom: 10,
+      zoom: 11,
       scrollWheelZoom: true,
     });
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: "&copy; OpenStreetMap contributors",
-      maxZoom: 18,
-    }).addTo(map);
+    addSatelliteLayerControl(map);
     const group = L.layerGroup().addTo(map);
     mapRef.current = map;
     layerRef.current = group;
@@ -62,7 +103,7 @@ export function LeafletMap({
     const sevWeight: Record<string, number> = { high: 3, medium: 2, low: 1, info: 0 };
 
     for (const plot of plots) {
-      let color = "#10b981"; // low / clear
+      let color = "#16a34a"; // Green (Low Risk / Clear)
       if (mode === "portfolio") {
         if (plot.latest_risk_band === "high") color = "#dc2626";
         else if (plot.latest_risk_band === "medium") color = "#d97706";
@@ -78,20 +119,31 @@ export function LeafletMap({
 
       const isSelected = selectedPlotId === plot.id;
       const marker = L.circleMarker([plot.latitude, plot.longitude], {
-        radius: isSelected ? 10 : 7,
-        color: isSelected ? "#10241d" : "#ffffff",
+        radius: isSelected ? 11 : 8,
+        color: isSelected ? "#fef08a" : "#ffffff",
         weight: isSelected ? 3 : 2,
         fillColor: color,
-        fillOpacity: 0.9,
+        fillOpacity: 0.95,
       });
 
       const plotAlerts = activeAlertsByPlot.get(plot.id)?.length ?? plot.alert_count;
+      const credit = calculateSuggestedLoanLimit({
+        plotAreaHa: plot.plot_area_ha,
+        riskBand: plot.latest_risk_band,
+        irrigation: plot.irrigation_category,
+        insured: plot.insurance_indicator === 1,
+      });
+      const riskDisp = getRiskDisplay(plot.latest_risk_band);
+      const acres = haToAcres(plot.plot_area_ha).toFixed(1);
+
       marker.bindPopup(
-        `<div style="font-family:Inter,sans-serif;font-size:12px;line-height:1.45">
-          <strong>${plot.plot_code}</strong> (${plot.taluka})<br/>
-          Irrigation: <b>${plot.irrigation_category}</b> | Area: ${plot.plot_area_ha} ha<br/>
-          Risk Band: <b>${(plot.latest_risk_band ?? "not assessed").toUpperCase()}</b><br/>
-          Active Alerts: <b>${plotAlerts}</b>
+        `<div style="font-family:Inter,sans-serif;font-size:12.5px;line-height:1.5;min-width:190px">
+          <div style="font-weight:700;font-size:13px;margin-bottom:2px">${plot.taluka} — ${plot.plot_code}</div>
+          <div>Area: <b>${acres} acres</b> &bull; ${formatIrrigationLabel(plot.irrigation_category)}</div>
+          <div>PMFBY Insurance: <b>${plot.insurance_indicator ? "Yes" : "No"}</b></div>
+          <div>Risk Level: <b style="color:${riskDisp.color}">${riskDisp.shortLabel}</b></div>
+          <div>Suggested Limit: <b>${formatINR(credit.limitInr)}</b></div>
+          <div>Active Alerts: <b>${plotAlerts}</b></div>
         </div>`
       );
       if (onSelectPlot) {
