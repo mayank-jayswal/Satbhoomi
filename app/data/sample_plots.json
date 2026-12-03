@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "district": "Anand",
+    "state": "Gujarat",
+    "country": "India",
+    "crop": "Rabi Wheat",
+    "synthetic_notice": "All 21 plot centroids are strictly synthetic coordinates clustered around Anand district (22.56N, 72.95E) with no real farmer PII or cadastral boundaries.",
+    "count": 21
+  },
+  "plots": [
+    {"plot_code": "ANAND-SYN-01", "taluka": "Anand", "latitude": 22.5645, "longitude": 72.9512, "plot_area_ha": 1.25, "irrigation_category": "canal", "insurance_indicator": 1, "is_synthetic": true},
+    {"plot_code": "ANAND-SYN-02", "taluka": "Anand", "latitude": 22.5710, "longitude": 72.9620, "plot_area_ha": 0.90, "irrigation_category": "tube_well", "insurance_indicator": 1, "is_synthetic": true},
+    {"plot_code": "ANAND-SYN-03", "taluka": "Anand", "latitude": 22.5520, "longitude": 72.9410, "plot_area_ha": 1.60, "irrigation_category": "rainfed", "insurance_indicator": 0, "is_synthetic": true},
+    {"plot_code": "ANAND-SYN-04", "taluka": "Anand", "latitude": 22.5830, "longitude": 72.9380, "plot_area_ha": 1.10, "irrigation_category": "tube_well", "insurance_indicator": 1, "is_synthetic": true},
+    {"plot_code": "ANAND-SYN-05", "taluka": "Anand", "latitude": 22.5480, "longitude": 72.9715, "plot_area_ha": 0.75, "irrigation_category": "rainfed", "insurance_indicator": 0, "is_synthetic": true},
+    {"plot_code": "ANAND-SYN-06", "taluka": "Umreth", "latitude": 22.6920, "longitude": 73.1120, "plot_area_ha": 1.45, "irrigation_category": "canal", "insurance_indicator": 1, "is_synthetic": true},
+    {"plot_code": "ANAND-SYN-07", "taluka": "Umreth", "latitude": 22.6750, "longitude": 73.0910, "plot_area_ha": 1.85, "irrigation_category": "tube_well", "insurance_indicator": 1, "is_synthetic": true},
+    {"plot_code": "ANAND-SYN-08", "taluka": "Umreth", "latitude": 22.6610, "longitude": 73.0640, "plot_area_ha": 0.65, "irrigation_category": "rainfed", "insurance_indicator": 0, "is_synthetic": true},
+    {"plot_code": "ANAND-SYN-09", "taluka": "Umreth", "latitude": 22.6480, "longitude": 73.0820, "plot_area_ha": 1.30, "irrigation_category": "canal", "insurance_indicator": 1, "is_synthetic": true},
+    {"plot_code": "ANAND-SYN-10", "taluka": "Petlad", "latitude": 22.4780, "longitude": 72.8010, "plot_area_ha": 1.50, "irrigation_category": "tube_well", "insurance_indicator": 1, "is_synthetic": true},
+    {"plot_code": "ANAND-SYN-11", "taluka": "Petlad", "latitude": 22.4910, "longitude": 72.8230, "plot_area_ha": 0.80, "irrigation_category": "rainfed", "insurance_indicator": 1, "is_synthetic": true},
+    {"plot_code": "ANAND-SYN-12", "taluka": "Petlad", "latitude": 22.5060, "longitude": 72.8420, "plot_area_ha": 1.70, "irrigation_category": "canal", "insurance_indicator": 1, "is_synthetic": true},
+    {"plot_code": "ANAND-SYN-13", "taluka": "Petlad", "latitude": 22.4690, "longitude": 72.8150, "plot_area_ha": 0.95, "irrigation_category": "tube_well", "insurance_indicator": 0, "is_synthetic": true},
+    {"plot_code": "ANAND-SYN-14", "taluka": "Borsad", "latitude": 22.4120, "longitude": 72.8980, "plot_area_ha": 1.95, "irrigation_category": "tube_well", "insurance_indicator": 1, "is_synthetic": true},
+    {"plot_code": "ANAND-SYN-15", "taluka": "Borsad", "latitude": 22.4260, "longitude": 72.9150, "plot_area_ha": 0.60, "irrigation_category": "rainfed", "insurance_indicator": 0, "is_synthetic": true},
+    {"plot_code": "ANAND-SYN-16", "taluka": "Borsad", "latitude": 22.4380, "longitude": 72.8820, "plot_area_ha": 1.35, "irrigation_category": "canal", "insurance_indicator": 1, "is_synthetic": true},
+    {"plot_code": "ANAND-SYN-17", "taluka": "Borsad", "latitude": 22.4050, "longitude": 72.9310, "plot_area_ha": 1.15, "irrigation_category": "rainfed", "insurance_indicator": 0, "is_synthetic": true},
+    {"plot_code": "ANAND-SYN-18", "taluka": "Sojitra", "latitude": 22.5390, "longitude": 72.7240, "plot_area_ha": 1.40, "irrigation_category": "tube_well", "insurance_indicator": 1, "is_synthetic": true},
+    {"plot_code": "ANAND-SYN-19", "taluka": "Sojitra", "latitude": 22.5510, "longitude": 72.7410, "plot_area_ha": 0.85, "irrigation_category": "canal", "insurance_indicator": 1, "is_synthetic": true},
+    {"plot_code": "ANAND-SYN-20", "taluka": "Sojitra", "latitude": 22.5240, "longitude": 72.7580, "plot_area_ha": 1.05, "irrigation_category": "rainfed", "insurance_indicator": 0, "is_synthetic": true},
+    {"plot_code": "ANAND-SYN-21", "taluka": "Anand", "latitude": 22.5960, "longitude": 72.9890, "plot_area_ha": 1.55, "irrigation_category": "tube_well", "insurance_indicator": 1, "is_synthetic": true}
+  ]
+}

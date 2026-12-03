@@ -1,0 +1,6 @@
+season,district,crop,yield_kg_ha,source_note
+2020-21,Anand,Rabi Wheat,3180,Synthetic aggregate district context only (not plot-level ground truth)
+2021-22,Anand,Rabi Wheat,3290,Synthetic aggregate district context only (not plot-level ground truth)
+2022-23,Anand,Rabi Wheat,2960,Synthetic aggregate district context only (not plot-level ground truth)
+2023-24,Anand,Rabi Wheat,3120,Synthetic aggregate district context only (not plot-level ground truth)
+2024-25,Anand,Rabi Wheat,3240,Synthetic aggregate district context only (not plot-level ground truth)
